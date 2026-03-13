@@ -1,0 +1,387 @@
+@import url("https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&family=Orbitron:wght@400;700;900&display=swap");
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #0a0a0a;
+}
+
+/* ── Layout ── */
+.crt-wrap {
+  background: #0a0a0a;
+  min-height: 100vh;
+  font-family: "Share Tech Mono", monospace;
+  color: #00ff41;
+  position: relative;
+  overflow: hidden;
+  padding: 2rem;
+}
+
+.scanlines {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.15) 2px,
+    rgba(0, 0, 0, 0.15) 4px
+  );
+  pointer-events: none;
+  z-index: 100;
+}
+
+.grid-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image:
+    linear-gradient(rgba(0, 255, 65, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 65, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+/* ── Header Bar ── */
+.header-bar {
+  border: 1px solid #00ff41;
+  padding: 0.4rem 1rem;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #00ff41;
+  opacity: 0.6;
+  margin-bottom: 3rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* ── Hero ── */
+.hero {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.logo {
+  font-family: "Orbitron", monospace;
+  font-size: clamp(2.5rem, 8vw, 5.5rem);
+  font-weight: 900;
+  color: #00ff41;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  line-height: 1;
+  text-shadow:
+    0 0 10px #00ff41,
+    0 0 30px rgba(0, 255, 65, 0.4),
+    4px 4px 0px #005c17;
+  animation: flicker 8s infinite;
+  margin-bottom: 0.5rem;
+}
+
+.logo span {
+  color: #00ccff;
+  text-shadow:
+    0 0 10px #00ccff,
+    4px 4px 0px #003d66;
+}
+
+.logo:hover {
+  animation: glitch 0.3s steps(2) forwards;
+}
+
+.tagline {
+  font-family: "VT323", monospace;
+  font-size: 1.4rem;
+  color: #00ccff;
+  letter-spacing: 4px;
+  opacity: 0.8;
+  margin-bottom: 2rem;
+}
+
+.cursor-blink {
+  display: inline-block;
+  width: 10px;
+  height: 1.2em;
+  background: #00ff41;
+  vertical-align: middle;
+  animation: blink 1s step-end infinite;
+}
+
+/* ── Terminal Box ── */
+.terminal-box {
+  border: 1px solid rgba(0, 255, 65, 0.4);
+  padding: 1.5rem;
+  margin-bottom: 2.5rem;
+  position: relative;
+  background: rgba(0, 255, 65, 0.03);
+}
+
+.terminal-box::before {
+  content: attr(data-label);
+  position: absolute;
+  top: -0.6em;
+  left: 1rem;
+  background: #0a0a0a;
+  padding: 0 0.5rem;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #00ff41;
+  opacity: 0.7;
+}
+
+.typing-line {
+  font-size: 0.85rem;
+  color: rgba(0, 255, 65, 0.7);
+  line-height: 2;
+}
+
+.typing-line .prompt {
+  color: #00ccff;
+}
+.typing-line .cmd {
+  color: #ffaa00;
+}
+
+/* ── Status Row ── */
+.status-row {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+}
+
+.status-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #00ff41;
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+.status-dot.blue {
+  background: #00ccff;
+  animation-delay: 0.5s;
+}
+.status-dot.amber {
+  background: #ffaa00;
+  animation-delay: 1s;
+}
+
+/* ── Services Grid ── */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.service-card {
+  border: 1px solid rgba(0, 255, 65, 0.3);
+  padding: 1.25rem;
+  position: relative;
+  background: rgba(0, 255, 65, 0.02);
+  cursor: pointer;
+  transition: all 0.2s;
+  overflow: hidden;
+}
+
+.service-card::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #00ff41;
+  transition: width 0.3s;
+}
+
+.service-card:hover {
+  border-color: #00ff41;
+  background: rgba(0, 255, 65, 0.07);
+  transform: translateY(-2px);
+}
+
+.service-card:hover::after {
+  width: 100%;
+}
+
+.service-icon {
+  font-family: "VT323", monospace;
+  font-size: 2.5rem;
+  color: #00ccff;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.service-title {
+  font-family: "Orbitron", monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #00ff41;
+  margin-bottom: 0.5rem;
+}
+
+.service-desc {
+  font-size: 0.78rem;
+  color: rgba(0, 255, 65, 0.6);
+  line-height: 1.6;
+}
+
+/* ── CTA Buttons ── */
+.cta-row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
+
+.btn-primary {
+  font-family: "Orbitron", monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  padding: 0.8rem 2rem;
+  border: 2px solid #00ff41;
+  background: transparent;
+  color: #00ff41;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+}
+
+.btn-primary:hover {
+  background: #00ff41;
+  color: #0a0a0a;
+  box-shadow: 0 0 20px rgba(0, 255, 65, 0.4);
+}
+
+.btn-secondary {
+  font-family: "Orbitron", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  padding: 0.8rem 2rem;
+  border: 1px solid rgba(0, 204, 255, 0.5);
+  background: transparent;
+  color: #00ccff;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+}
+
+.btn-secondary:hover {
+  border-color: #00ccff;
+  box-shadow: 0 0 20px rgba(0, 204, 255, 0.3);
+}
+
+/* ── Footer ── */
+.footer-line {
+  border-top: 1px solid rgba(0, 255, 65, 0.2);
+  padding-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: rgba(0, 255, 65, 0.4);
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* ── Animations ── */
+@keyframes flicker {
+  0%,
+  95%,
+  100% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 0.8;
+  }
+  97% {
+    opacity: 1;
+  }
+  98% {
+    opacity: 0.6;
+  }
+  99% {
+    opacity: 1;
+  }
+}
+
+@keyframes glitch {
+  0% {
+    text-shadow:
+      3px 0 #00ccff,
+      -3px 0 #ff0040;
+  }
+  25% {
+    text-shadow:
+      -3px 0 #00ccff,
+      3px 0 #ff0040;
+    clip-path: inset(20% 0 50% 0);
+  }
+  50% {
+    text-shadow:
+      3px 0 #00ccff,
+      -3px 0 #ff0040;
+    clip-path: inset(60% 0 10% 0);
+  }
+  75% {
+    text-shadow:
+      -3px 0 #00ccff,
+      3px 0 #ff0040;
+    clip-path: inset(0 0 80% 0);
+  }
+  100% {
+    text-shadow: 4px 4px 0 #005c17;
+    clip-path: none;
+  }
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.7);
+  }
+}
